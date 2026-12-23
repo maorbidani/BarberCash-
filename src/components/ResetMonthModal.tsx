@@ -69,10 +69,10 @@ export function ResetMonthModal({
               </span>
               <h2
                 id="reset-month-title"
-                className="text-2xl font-semibold text-charcoal leading-tight"
+                className="text-xl sm:text-2xl font-semibold text-charcoal leading-tight"
                 style={{fontFamily: 'var(--font-display)'}}
               >
-                איפוס חודש {monthLabel}
+                האם למחוק את כל הנתונים של החודש?
               </h2>
             </div>
 
@@ -88,16 +88,24 @@ export function ResetMonthModal({
           </div>
 
           <p className="mt-4 text-sm text-muted leading-relaxed">
-            פעולה זו תמחק לצמיתות את כל ההכנסות של{' '}
-            <strong className="text-charcoal">{monthLabel}</strong> (
-            <span className="tabular-nums font-medium text-charcoal">
-              {workedDays === 1 ? 'יום אחד' : `${workedDays} ימים`}
-            </span>
-            {' · '}
-            <span className="tabular-nums font-semibold text-sage-deep">
-              {formatShekels(monthlyTotal)}
-            </span>
-            ). חודשים אחרים לא יושפעו.
+            {workedDays > 0 ? (
+              <>
+                כל ההכנסות שהוזנו עבור{' '}
+                <strong className="text-charcoal">{monthLabel}</strong> (
+                <span className="tabular-nums font-medium text-charcoal">
+                  {workedDays === 1 ? 'יום אחד' : `${workedDays} ימים`}
+                </span>
+                {' · '}
+                <span className="tabular-nums font-semibold text-sage-deep">
+                  {formatShekels(monthlyTotal)}
+                </span>
+                ) יימחקו לצמיתות. חודשים אחרים לא יושפעו.
+              </>
+            ) : (
+              <>
+                בחודש <strong className="text-charcoal">{monthLabel}</strong> לא מוצגים כרגע נתונים. לחיצה על אישור תנקה את כל הרשומות של החודש ממסד הנתונים.
+              </>
+            )}
           </p>
 
           {errorMessage && (
@@ -122,9 +130,9 @@ export function ResetMonthModal({
               type="button"
               onClick={() => void onConfirm()}
               disabled={isResetting}
-              className="flex-[1.3] min-h-[50px] rounded-2xl bg-expense text-[#FFFDF9] text-sm font-semibold hover:opacity-90 active:scale-[0.985] transition-all disabled:opacity-60"
+              className="flex-1 min-h-[50px] rounded-2xl bg-expense text-[#FFFDF9] text-sm font-semibold hover:opacity-90 active:scale-[0.985] transition-all disabled:opacity-60"
             >
-              {isResetting ? 'מאפס...' : 'כן, אפס חודש'}
+              {isResetting ? 'מוחק...' : 'אישור'}
             </button>
           </div>
         </div>

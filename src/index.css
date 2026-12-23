@@ -39,6 +39,21 @@
       radial-gradient(circle at 85% 90%, rgba(198, 164, 104, 0.08) 0%, transparent 45%),
       radial-gradient(circle at 12% 80%, rgba(46, 90, 68, 0.05) 0%, transparent 42%);
     color: var(--color-charcoal);
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
   }
 }
 

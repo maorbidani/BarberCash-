@@ -56,7 +56,8 @@ export function PWAInstallButton() {
         className="inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-full border border-[#D4BC90] bg-[#FFFDF9]/95 text-sage-deep text-xs sm:text-sm font-medium shadow-xs hover:bg-[#F7EFE0] hover:border-gold active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
       >
         <Smartphone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-        <span>הורד לפלאפון</span>
+        <span className="hidden sm:inline">הורד לפלאפון</span>
+        <span className="sm:hidden">הורד</span>
       </button>
 
       {showGuide && (
@@ -82,9 +83,9 @@ export function PWAInstallButton() {
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
                     src="/pwa-192x192.png"
-                    alt="אייקון קופת המספרה"
+                    alt="לוגו יוסף נחמני — קופת המספרה"
                     referrerPolicy="no-referrer"
-                    className="h-14 w-14 rounded-2xl border border-[#DEC699]/70 shadow-sm shrink-0 bg-sage"
+                    className="h-14 w-14 rounded-full object-cover scale-[1.06] ring-1 ring-[#C6A468]/60 shadow-sm shrink-0 bg-[#FFFDF9]"
                   />
                   <div className="min-w-0">
                     <h3

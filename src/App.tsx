@@ -1,10 +1,12 @@
-import {AlertCircle, ChevronLeft, ChevronRight, RotateCcw, Scissors} from 'lucide-react';
+import {AlertCircle, ChevronLeft, ChevronRight, RotateCcw, Share2} from 'lucide-react';
 import {useCallback, useEffect, useMemo, useState} from 'react';
+import {BrandLogo} from './components/BrandLogo';
 import {DayAmountModal} from './components/DayAmountModal';
 import {MonthlyCalendar} from './components/MonthlyCalendar';
 import {OfflineBanner} from './components/OfflineBanner';
 import {PWAInstallButton} from './components/PWAInstallButton';
 import {ResetMonthModal} from './components/ResetMonthModal';
+import {ShareSummaryModal} from './components/ShareSummaryModal';
 import {
   HEBREW_MONTHS,
   deleteDailyEarning,
@@ -30,6 +32,8 @@ export default function App() {
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [isResettingMonth, setIsResettingMonth] = useState(false);
   const [resetError, setResetError] = useState<string | null>(null);
+
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   const loadMonth = useCallback(async () => {
     setIsLoading(true);
@@ -148,24 +152,31 @@ export default function App() {
   return (
     <div dir="rtl" className="min-h-dvh flex flex-col text-charcoal">
       {/* Serene Luxury Header */}
-      <header className="sticky top-0 z-30 h-15 bg-[#F5F0E6]/85 backdrop-blur-md border-b border-line/75">
-        <div className="max-w-3xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+      <header className="sticky top-0 z-30 h-16 bg-[#F5F0E6]/88 backdrop-blur-md border-b border-line/75">
+        <div className="max-w-3xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <BrandLogo sizeClass="h-10 w-10 sm:h-11 sm:w-11" />
             <span
-              className="h-9 w-9 rounded-xl bg-sage text-[#F6EFE2] ring-1 ring-inset ring-[#DEC699]/55 shadow-xs flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <Scissors className="h-4 w-4" strokeWidth={1.75} />
-            </span>
-            <span
-              className="text-xl sm:text-[22px] font-semibold text-charcoal tracking-tight whitespace-nowrap truncate"
+              className="text-lg sm:text-[22px] font-semibold text-charcoal tracking-tight whitespace-nowrap truncate"
               style={{fontFamily: 'var(--font-display)'}}
             >
               קופת המספרה
             </span>
           </div>
 
-          <PWAInstallButton />
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsShareModalOpen(true)}
+              aria-label="שליחת סיכום חודשי לוואטסאפ או ייצוא כתמונה"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 sm:px-3.5 rounded-full bg-sage text-[#FFFDF9] text-xs sm:text-sm font-medium shadow-xs hover:bg-sage-deep active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+            >
+              <Share2 className="h-3.5 w-3.5 text-[#DEC699] shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">שלח סיכום</span>
+              <span className="sm:hidden">סיכום</span>
+            </button>
+            <PWAInstallButton />
+          </div>
         </div>
       </header>
 
@@ -199,6 +210,14 @@ export default function App() {
           <div aria-hidden="true" className="h-[2px] w-full luxury-gold-rule" />
 
           <div className="px-4 sm:px-8 pt-5 pb-6 sm:pt-6 sm:pb-7 text-center">
+            {/* Signature Yosef Portrait Seal */}
+            <div className="flex justify-center mb-3.5 sm:mb-4">
+              <BrandLogo
+                sizeClass="h-18 w-18 sm:h-22 sm:w-22"
+                showHalo
+              />
+            </div>
+
             {/* Month Ribbon */}
             <div className="flex items-center justify-between gap-2">
               <button
@@ -305,22 +324,20 @@ export default function App() {
           onSelectDay={(isoDate) => setActiveDate(isoDate)}
         />
 
-        {/* Reset whole month action */}
-        {workedDays > 0 && !isLoading && (
-          <div className="flex justify-center pt-1">
-            <button
-              type="button"
-              onClick={() => {
-                setResetError(null);
-                setIsResetModalOpen(true);
-              }}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[#DFC9C2] bg-[#FFFDF9]/80 text-expense text-xs sm:text-sm font-medium hover:bg-expense-soft hover:border-expense/40 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-expense"
-            >
-              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>איפוס נתוני החודש</span>
-            </button>
-          </div>
-        )}
+        {/* Reset whole month action — always visible below the calendar */}
+        <div className="flex justify-center pt-1">
+          <button
+            type="button"
+            onClick={() => {
+              setResetError(null);
+              setIsResetModalOpen(true);
+            }}
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full border border-[#DFC9C2] bg-[#FFFDF9]/90 text-expense text-xs sm:text-sm font-medium shadow-xs hover:bg-expense-soft hover:border-expense/45 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-expense"
+          >
+            <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>איפוס נתונים</span>
+          </button>
+        </div>
       </main>
 
       {/* Quiet Footer */}
@@ -352,6 +369,16 @@ export default function App() {
         errorMessage={resetError}
         onCancel={() => setIsResetModalOpen(false)}
         onConfirm={handleResetMonth}
+      />
+
+      <ShareSummaryModal
+        isOpen={isShareModalOpen}
+        year={selectedYear}
+        monthIndex={selectedMonth}
+        earningsMap={earningsMap}
+        monthlyTotal={monthlyTotal}
+        workedDays={workedDays}
+        onClose={() => setIsShareModalOpen(false)}
       />
     </div>
   );
