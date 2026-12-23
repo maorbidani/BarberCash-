@@ -180,3 +180,32 @@ export async function deleteDailyEarning(date: string): Promise<void> {
   delete map[date];
   writeLocalMap(map);
 }
+
+export async function deleteMonthlyEarnings(
+  year: number,
+  monthIndex: number
+): Promise<void> {
+  const {start, end} = getMonthBounds(year, monthIndex);
+
+  if (isSupabaseConfigured && supabase) {
+    const {error} = await supabase
+      .from('daily_earnings')
+      .delete()
+      .gte('date', start)
+      .lte('date', end);
+
+    if (error) {
+      throw new Error('איפוס נתוני החודש נכשל. נסו שוב.');
+    }
+    return;
+  }
+
+  const map = readLocalMap();
+  for (const key of Object.keys(map)) {
+    if (key >= start && key <= end) {
+      delete map[key];
+    }
+  }
+  writeLocalMap(map);
+}
+

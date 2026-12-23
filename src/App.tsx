@@ -1,12 +1,14 @@
-import {AlertCircle, ChevronLeft, ChevronRight, Scissors} from 'lucide-react';
+import {AlertCircle, ChevronLeft, ChevronRight, RotateCcw, Scissors} from 'lucide-react';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {DayAmountModal} from './components/DayAmountModal';
 import {MonthlyCalendar} from './components/MonthlyCalendar';
 import {OfflineBanner} from './components/OfflineBanner';
 import {PWAInstallButton} from './components/PWAInstallButton';
+import {ResetMonthModal} from './components/ResetMonthModal';
 import {
   HEBREW_MONTHS,
   deleteDailyEarning,
+  deleteMonthlyEarnings,
   fetchMonthlyEarnings,
   formatShekels,
   upsertDailyEarning,
@@ -24,6 +26,10 @@ export default function App() {
 
   const [activeDate, setActiveDate] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [isResettingMonth, setIsResettingMonth] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
 
   const loadMonth = useCallback(async () => {
     setIsLoading(true);
@@ -113,6 +119,22 @@ export default function App() {
       setActiveDate(null);
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleResetMonth = async () => {
+    setIsResettingMonth(true);
+    setResetError(null);
+    try {
+      await deleteMonthlyEarnings(selectedYear, selectedMonth);
+      setEarningsMap({});
+      setIsResetModalOpen(false);
+    } catch (err) {
+      setResetError(
+        err instanceof Error ? err.message : 'איפוס נתוני החודש נכשל.'
+      );
+    } finally {
+      setIsResettingMonth(false);
     }
   };
 
@@ -282,6 +304,23 @@ export default function App() {
           isLoading={isLoading}
           onSelectDay={(isoDate) => setActiveDate(isoDate)}
         />
+
+        {/* Reset whole month action */}
+        {workedDays > 0 && !isLoading && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setResetError(null);
+                setIsResetModalOpen(true);
+              }}
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-[#DFC9C2] bg-[#FFFDF9]/80 text-expense text-xs sm:text-sm font-medium hover:bg-expense-soft hover:border-expense/40 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-expense"
+            >
+              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>איפוס נתוני החודש</span>
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Quiet Footer */}
@@ -302,6 +341,17 @@ export default function App() {
         onClose={() => setActiveDate(null)}
         onSave={handleSaveDay}
         onDelete={handleDeleteDay}
+      />
+
+      <ResetMonthModal
+        isOpen={isResetModalOpen}
+        monthLabel={monthLabel}
+        workedDays={workedDays}
+        monthlyTotal={monthlyTotal}
+        isResetting={isResettingMonth}
+        errorMessage={resetError}
+        onCancel={() => setIsResetModalOpen(false)}
+        onConfirm={handleResetMonth}
       />
     </div>
   );
