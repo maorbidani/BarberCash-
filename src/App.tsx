@@ -15,7 +15,6 @@ import {
   formatShekels,
   upsertDailyEarning,
 } from './lib/dailyEarningsRepository';
-import {isSupabaseConfigured} from './lib/supabase';
 
 export default function App() {
   const now = useMemo(() => new Date(), []);
@@ -339,15 +338,6 @@ export default function App() {
           </button>
         </div>
       </main>
-
-      {/* Quiet Footer */}
-      <footer className="max-w-3xl w-full mx-auto px-4 sm:px-6 pb-8 pt-1 text-center">
-        <p className="text-xs text-muted/90">
-          {isSupabaseConfigured
-            ? 'מסונכרן מול טבלת daily_earnings ב-Supabase'
-            : 'שמירה מקומית במכשיר · הגדירו VITE_SUPABASE_URL ו-VITE_SUPABASE_ANON_KEY ב-.env לסנכרון בענן'}
-        </p>
-      </footer>
 
       <OfflineBanner />
 
