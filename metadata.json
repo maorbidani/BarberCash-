@@ -1,0 +1,6 @@
+{
+  "name": "קופת המספרה",
+  "description": "אפליקציה לניהול הכנסות, הוצאות ויעד חודשי למספרה בעברית מלאה.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
