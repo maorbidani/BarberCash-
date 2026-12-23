@@ -149,9 +149,9 @@ export default function App() {
   const dailyAverage = workedDays > 0 ? Math.round(monthlyTotal / workedDays) : 0;
 
   return (
-    <div dir="rtl" className="min-h-dvh flex flex-col text-charcoal">
+    <div dir="rtl" className="h-dvh overflow-hidden sm:h-auto sm:min-h-dvh sm:overflow-visible flex flex-col text-charcoal">
       {/* Serene Luxury Header */}
-      <header className="sticky top-0 z-30 h-13 sm:h-16 bg-[#F5F0E6]/88 backdrop-blur-md border-b border-line/75 shrink-0">
+      <header className="sticky top-0 z-30 h-14 sm:h-16 bg-[#F5F0E6]/88 backdrop-blur-md border-b border-line/75 shrink-0">
         <div className="max-w-3xl mx-auto h-full px-3.5 sm:px-6 flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <BrandLogo sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
@@ -168,7 +168,7 @@ export default function App() {
               type="button"
               onClick={() => setIsShareModalOpen(true)}
               aria-label="שליחת סיכום חודשי לוואטסאפ או ייצוא כתמונה"
-              className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[40px] px-3 sm:px-3.5 rounded-full bg-sage text-[#FFFDF9] text-xs sm:text-sm font-medium shadow-xs hover:bg-sage-deep active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+              className="inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 rounded-full bg-sage text-[#FFFDF9] text-xs sm:text-sm font-medium shadow-xs hover:bg-sage-deep active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
             >
               <Share2 className="h-3.5 w-3.5 text-[#DEC699] shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">שלח סיכום</span>
@@ -179,8 +179,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Single-Screen Luxury Workspace */}
-      <main className="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-7 pb-3 sm:pb-10 space-y-2.5 sm:space-y-6 flex flex-col">
+      {/* Single-Screen Luxury Workspace — exact viewport fit on mobile */}
+      <main className="flex-1 min-h-0 w-full max-w-3xl mx-auto px-3 sm:px-6 pt-3 sm:pt-7 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:pb-10 gap-3 sm:gap-6 flex flex-col">
         {errorBanner && (
           <div
             role="alert"
@@ -203,16 +203,16 @@ export default function App() {
         {/* Top Luxury Plaque: Month Navigation & Cumulative Total */}
         <section
           aria-label="סיכום הכנסות חודשי"
-          className="luxury-plaque relative border border-line rounded-[28px] overflow-hidden"
+          className="luxury-plaque relative shrink-0 border border-line rounded-[26px] sm:rounded-[28px] overflow-hidden"
         >
           {/* Delicate antique-gold crown rule */}
           <div aria-hidden="true" className="h-[2px] w-full luxury-gold-rule" />
 
-          <div className="px-3.5 sm:px-8 pt-3 pb-3.5 sm:pt-6 sm:pb-7 text-center">
+          <div className="px-4 sm:px-8 pt-4 pb-4 sm:pt-6 sm:pb-7 text-center">
             {/* Signature Yosef Portrait Seal */}
-            <div className="flex justify-center mb-1.5 sm:mb-4">
+            <div className="flex justify-center mb-2 sm:mb-4">
               <BrandLogo
-                sizeClass="h-14 w-14 sm:h-22 sm:w-22"
+                sizeClass="h-16 w-16 sm:h-22 sm:w-22"
                 showHalo
               />
             </div>
@@ -323,17 +323,17 @@ export default function App() {
           onSelectDay={(isoDate) => setActiveDate(isoDate)}
         />
 
-        {/* Reset whole month action — always visible above the fold on mobile */}
-        <div className="flex justify-center pt-0.5 sm:pt-1">
+        {/* Reset whole month action — always cleanly anchored at bottom */}
+        <div className="shrink-0 flex justify-center">
           <button
             type="button"
             onClick={() => {
               setResetError(null);
               setIsResetModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[40px] sm:min-h-[44px] px-5 sm:px-6 rounded-full border border-[#DFC9C2] bg-[#FFFDF9]/90 text-expense text-xs sm:text-sm font-medium shadow-xs hover:bg-expense-soft hover:border-expense/45 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-expense"
+            className="inline-flex items-center gap-2 min-h-[44px] px-7 rounded-full border border-[#DFC9C2] bg-[#FFFDF9]/95 text-expense text-xs sm:text-sm font-medium shadow-xs hover:bg-expense-soft hover:border-expense/45 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-expense"
           >
-            <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>איפוס נתונים</span>
           </button>
         </div>

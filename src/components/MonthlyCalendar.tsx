@@ -25,7 +25,7 @@ export function MonthlyCalendar({
 }: MonthlyCalendarProps) {
   const todayISO = useMemo(() => getTodayISO(), []);
 
-  const cells = useMemo(() => {
+  const {cells, weekRows} = useMemo(() => {
     const firstWeekday = new Date(year, monthIndex, 1).getDay(); // 0 = Sunday (א')
     const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
 
@@ -42,13 +42,16 @@ export function MonthlyCalendar({
         list.push(null);
       }
     }
-    return list;
+    return {
+      cells: list,
+      weekRows: Math.max(1, list.length / 7),
+    };
   }, [year, monthIndex]);
 
   return (
     <section
       aria-label="לוח שנה חודשי"
-      className="luxury-calendar relative border border-line rounded-[22px] sm:rounded-[26px] p-2.5 sm:p-6 overflow-hidden"
+      className="luxury-calendar relative flex-1 min-h-0 flex flex-col border border-line rounded-[24px] sm:rounded-[26px] p-2.5 sm:p-6 overflow-hidden"
     >
       {/* Subtle top hairline sheen */}
       <div
@@ -57,11 +60,11 @@ export function MonthlyCalendar({
       />
 
       {/* Weekday header row */}
-      <div className="grid grid-cols-7 gap-1 sm:gap-2.5 pb-1.5 sm:pb-3 border-b border-line-soft">
+      <div className="shrink-0 grid grid-cols-7 gap-1.5 sm:gap-2.5 pb-2 sm:pb-3 border-b border-line-soft">
         {HEBREW_WEEKDAYS_SHORT.map((dayLabel, idx) => (
           <div
             key={dayLabel}
-            className={`text-center text-[11px] sm:text-sm font-medium py-0.5 select-none ${
+            className={`text-center text-xs sm:text-sm font-medium py-0.5 select-none ${
               idx === 6 ? 'text-[#9F7D43]' : 'text-muted'
             }`}
           >
@@ -70,18 +73,19 @@ export function MonthlyCalendar({
         ))}
       </div>
 
-      {/* Days grid */}
+      {/* Days grid — stretches proportionally to fill available screen height on mobile */}
       <div
-        className={`grid grid-cols-7 gap-1 sm:gap-2.5 pt-2 sm:pt-4 transition-opacity duration-200 ${
+        className={`flex-1 min-h-0 grid grid-cols-7 gap-1.5 sm:gap-2.5 pt-2.5 sm:pt-4 transition-opacity duration-200 ${
           isLoading ? 'opacity-45 pointer-events-none' : 'opacity-100'
         }`}
+        style={{gridTemplateRows: `repeat(${weekRows}, minmax(0, 1fr))`}}
       >
         {cells.map((cell, index) => {
           if (!cell) {
             return (
               <div
                 key={`empty-${index}`}
-                className="min-h-[48px] sm:min-h-[84px]"
+                className="h-full min-h-[42px] sm:min-h-[84px]"
                 aria-hidden="true"
               />
             );
@@ -103,7 +107,7 @@ export function MonthlyCalendar({
                   ? `יום ${cell.day}, הכנסה ${formatCompactShekels(amount)}. לחץ לעריכה`
                   : `יום ${cell.day}, עדיין לא הוזן סכום. לחץ להוספה`
               }
-              className={`group relative min-h-[48px] sm:min-h-[84px] w-full rounded-xl sm:rounded-2xl px-0.5 sm:px-1 py-1.5 sm:py-2.5 flex flex-col items-center justify-between border transition-all duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage ${
+              className={`group relative h-full min-h-[42px] sm:min-h-[84px] w-full rounded-xl sm:rounded-2xl px-0.5 sm:px-1 py-2 sm:py-2.5 flex flex-col items-center justify-between border transition-all duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage ${
                 isSelected
                   ? 'bg-sage-soft border-sage ring-1 ring-sage/25'
                   : hasAmount
@@ -116,7 +120,7 @@ export function MonthlyCalendar({
               <span
                 className={`text-xs sm:text-sm font-medium tabular-nums leading-none ${
                   isToday
-                    ? 'inline-flex items-center justify-center min-w-[22px] h-[22px] sm:min-w-[24px] sm:h-6 px-1 rounded-full bg-sage text-[#FFFDF9] ring-2 ring-[#DEC699]/60 font-semibold shadow-xs'
+                    ? 'inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-full bg-sage text-[#FFFDF9] ring-2 ring-[#DEC699]/60 font-semibold shadow-xs'
                     : hasAmount
                     ? 'text-charcoal font-semibold'
                     : isSaturday
@@ -128,13 +132,13 @@ export function MonthlyCalendar({
               </span>
 
               {hasAmount ? (
-                <span className="w-full text-center text-[10px] sm:text-sm font-semibold text-sage-deep tabular-nums leading-tight truncate px-0.5">
+                <span className="w-full text-center text-[11px] sm:text-sm font-semibold text-sage-deep tabular-nums leading-tight truncate px-0.5">
                   {formatCompactShekels(amount)}
                 </span>
               ) : (
                 <span
                   aria-hidden="true"
-                  className="h-2.5 sm:h-3.5 text-[11px] text-[#C8B899]/65 opacity-0 group-hover:opacity-100 transition-opacity select-none"
+                  className="h-3 text-[11px] text-[#C8B899]/65 opacity-0 group-hover:opacity-100 transition-opacity select-none"
                 >
                   +
                 </span>
