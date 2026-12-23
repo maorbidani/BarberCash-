@@ -53,7 +53,7 @@ export function PWAInstallButton() {
         onClick={() => void handlePrimaryClick()}
         aria-label="הורדה והתקנה ישירה לפלאפון"
         title="הורדה לפלאפון"
-        className="inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-full border border-[#D4BC90] bg-[#FFFDF9]/95 text-sage-deep text-xs sm:text-sm font-medium shadow-xs hover:bg-[#F7EFE0] hover:border-gold active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+        className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[40px] px-2.5 sm:px-3.5 rounded-full border border-[#D4BC90] bg-[#FFFDF9]/95 text-sage-deep text-xs sm:text-sm font-medium shadow-xs hover:bg-[#F7EFE0] hover:border-gold active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
       >
         <Smartphone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline">הורד לפלאפון</span>

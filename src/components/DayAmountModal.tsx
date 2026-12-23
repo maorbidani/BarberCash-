@@ -81,24 +81,20 @@ export function DayAmountModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2A2620]/30 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-[#2A2620]/30 backdrop-blur-[3px] px-3 pt-6 sm:p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="day-modal-title"
     >
       <div
-        className="luxury-plaque relative w-full sm:max-w-sm rounded-t-[28px] sm:rounded-[28px] border border-line animate-sheet-up sm:animate-modal-pop overflow-hidden"
+        className="luxury-plaque relative w-full max-w-sm rounded-[26px] sm:rounded-[28px] border border-line animate-modal-pop overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top brushed gold decorative rule */}
         <div aria-hidden="true" className="h-[2px] w-full luxury-gold-rule" />
 
-        <div className="p-6 pb-safe">
-          <div className="sm:hidden -mt-3 mb-4 flex justify-center">
-            <div className="w-10 h-1 rounded-full bg-line" aria-hidden="true" />
-          </div>
-
+        <div className="p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-medium text-[#9A7A42]">
@@ -106,7 +102,7 @@ export function DayAmountModal({
               </p>
               <h2
                 id="day-modal-title"
-                className="mt-1.5 text-2xl sm:text-[26px] font-semibold text-charcoal leading-tight"
+                className="mt-1 text-xl sm:text-[26px] font-semibold text-charcoal leading-tight"
                 style={{fontFamily: 'var(--font-display)'}}
               >
                 כמה הרווחת ביום זה?
@@ -117,17 +113,17 @@ export function DayAmountModal({
               type="button"
               onClick={onClose}
               aria-label="סגור"
-              className="min-h-[42px] min-w-[42px] -ml-1.5 -mt-1 flex items-center justify-center rounded-full border border-transparent text-muted hover:border-line hover:bg-cream hover:text-charcoal transition-colors shrink-0"
+              className="min-h-[40px] min-w-[40px] -ml-1 -mt-1 flex items-center justify-center rounded-full border border-transparent text-muted hover:border-line hover:bg-cream hover:text-charcoal transition-colors shrink-0"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-4 sm:mt-6 space-y-3 sm:space-y-4">
             <div className="relative flex items-center">
               <span
                 aria-hidden="true"
-                className="absolute right-5 text-3xl font-medium text-gold select-none"
+                className="absolute right-4 sm:right-5 text-2xl sm:text-3xl font-medium text-gold select-none"
                 style={{fontFamily: 'var(--font-display)'}}
               >
                 ₪
@@ -136,6 +132,7 @@ export function DayAmountModal({
                 ref={inputRef}
                 type="number"
                 inputMode="decimal"
+                enterKeyHint="done"
                 min="0"
                 step="1"
                 placeholder="0"
@@ -145,7 +142,7 @@ export function DayAmountModal({
                   setError(null);
                 }}
                 aria-label="סכום הכנסה יומית בשקלים"
-                className="w-full min-h-[76px] rounded-2xl bg-[#F7F2E9] border border-[#DDD1BC] pr-12 pl-6 text-4xl font-semibold text-sage-deep tabular-nums text-center placeholder:text-muted/30 focus:outline-none focus:bg-[#FFFDF9] focus:ring-2 focus:ring-gold/45 focus:border-gold transition-colors"
+                className="w-full min-h-[60px] sm:min-h-[76px] rounded-2xl bg-[#F7F2E9] border border-[#DDD1BC] pr-11 sm:pr-12 pl-5 sm:pl-6 text-3xl sm:text-4xl font-semibold text-sage-deep tabular-nums text-center placeholder:text-muted/30 focus:outline-none focus:bg-[#FFFDF9] focus:ring-2 focus:ring-gold/45 focus:border-gold transition-colors"
                 style={{fontFamily: 'var(--font-display)'}}
               />
             </div>
@@ -153,7 +150,7 @@ export function DayAmountModal({
             {error && (
               <p
                 role="alert"
-                className="text-sm font-medium text-expense bg-expense-soft border border-expense/20 rounded-xl px-4 py-2.5 text-center"
+                className="text-xs sm:text-sm font-medium text-expense bg-expense-soft border border-expense/20 rounded-xl px-4 py-2 text-center"
               >
                 {error}
               </p>
@@ -162,7 +159,7 @@ export function DayAmountModal({
             <button
               type="submit"
               disabled={isSaving}
-              className="luxury-btn-primary w-full min-h-[56px] rounded-2xl text-[#FFFDF9] text-lg font-medium tracking-wide active:scale-[0.985] transition-all disabled:opacity-60"
+              className="luxury-btn-primary w-full min-h-[50px] sm:min-h-[56px] rounded-2xl text-[#FFFDF9] text-base sm:text-lg font-medium tracking-wide active:scale-[0.985] transition-all disabled:opacity-60"
             >
               {isSaving ? 'שומר...' : 'שמור'}
             </button>
@@ -172,7 +169,7 @@ export function DayAmountModal({
                 type="button"
                 onClick={() => void handleClear()}
                 disabled={isSaving}
-                className="w-full min-h-[42px] flex items-center justify-center gap-1.5 rounded-xl text-xs font-medium text-expense hover:bg-expense-soft transition-colors disabled:opacity-60"
+                className="w-full min-h-[38px] sm:min-h-[42px] flex items-center justify-center gap-1.5 rounded-xl text-xs font-medium text-expense hover:bg-expense-soft transition-colors disabled:opacity-60"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>מחק סכום ({formatShekels(currentAmount)})</span>

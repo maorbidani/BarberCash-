@@ -40,7 +40,7 @@ export function ResetMonthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2A2620]/30 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2A2620]/30 backdrop-blur-[3px] p-4"
       onClick={() => {
         if (!isResetting) onCancel();
       }}
@@ -49,15 +49,12 @@ export function ResetMonthModal({
       aria-labelledby="reset-month-title"
     >
       <div
-        className="luxury-plaque relative w-full sm:max-w-sm rounded-t-[28px] sm:rounded-[28px] border border-line animate-sheet-up sm:animate-modal-pop overflow-hidden"
+        className="luxury-plaque relative w-full max-w-sm rounded-[26px] sm:rounded-[28px] border border-line animate-modal-pop overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div aria-hidden="true" className="h-[2px] w-full luxury-gold-rule" />
 
-        <div className="p-6 pb-safe">
-          <div className="sm:hidden -mt-3 mb-4 flex justify-center">
-            <div className="w-10 h-1 rounded-full bg-line" aria-hidden="true" />
-          </div>
+        <div className="p-5 sm:p-6">
 
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
