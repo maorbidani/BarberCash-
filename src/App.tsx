@@ -149,9 +149,9 @@ export default function App() {
   const dailyAverage = workedDays > 0 ? Math.round(monthlyTotal / workedDays) : 0;
 
   return (
-    <div dir="rtl" className="h-dvh overflow-hidden sm:h-auto sm:min-h-dvh sm:overflow-visible flex flex-col text-charcoal">
+    <div dir="rtl" className="fixed inset-0 h-full overflow-hidden overscroll-none sm:static sm:inset-auto sm:h-auto sm:min-h-dvh sm:overflow-visible flex flex-col text-charcoal bg-[#F5F0E6]">
       {/* Serene Luxury Header */}
-      <header className="sticky top-0 z-30 h-14 sm:h-16 bg-[#F5F0E6]/88 backdrop-blur-md border-b border-line/75 shrink-0">
+      <header className="sm:sticky sm:top-0 z-30 h-14 sm:h-16 bg-[#F5F0E6]/88 backdrop-blur-md border-b border-line/75 shrink-0">
         <div className="max-w-3xl mx-auto h-full px-3.5 sm:px-6 flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <BrandLogo sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
@@ -180,7 +180,7 @@ export default function App() {
       </header>
 
       {/* Single-Screen Luxury Workspace — exact viewport fit on mobile */}
-      <main className="flex-1 min-h-0 w-full max-w-3xl mx-auto px-3 sm:px-6 pt-3 sm:pt-7 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:pb-10 gap-3 sm:gap-6 flex flex-col">
+      <main className="flex-1 min-h-0 w-full max-w-3xl mx-auto px-3 sm:px-6 pt-3 sm:pt-7 pb-3.5 sm:pb-10 gap-3 sm:gap-6 flex flex-col">
         {errorBanner && (
           <div
             role="alert"
@@ -210,9 +210,9 @@ export default function App() {
 
           <div className="px-4 sm:px-8 pt-4 pb-4 sm:pt-6 sm:pb-7 text-center">
             {/* Signature Yosef Portrait Seal */}
-            <div className="flex justify-center mb-2 sm:mb-4">
+            <div className="flex justify-center mb-2.5 sm:mb-4">
               <BrandLogo
-                sizeClass="h-16 w-16 sm:h-22 sm:w-22"
+                sizeClass="h-18 w-18 sm:h-22 sm:w-22"
                 showHalo
               />
             </div>
@@ -223,7 +223,7 @@ export default function App() {
                 type="button"
                 onClick={handlePrevMonth}
                 aria-label="חודש קודם"
-                className="min-h-[40px] min-w-[40px] sm:min-h-[46px] sm:min-w-[46px] flex items-center justify-center rounded-full border border-line bg-[#FAF6EE] hover:bg-[#FFFDF9] hover:border-[#CFB483] text-charcoal active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                className="min-h-[42px] min-w-[42px] sm:min-h-[46px] sm:min-w-[46px] flex items-center justify-center rounded-full border border-line bg-[#FAF6EE] hover:bg-[#FFFDF9] hover:border-[#CFB483] text-charcoal active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
               >
                 <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </button>
@@ -235,7 +235,7 @@ export default function App() {
                     className="hidden sm:block h-[1px] w-7 bg-[#DEC699]"
                   />
                   <p
-                    className="text-lg sm:text-2xl font-semibold text-charcoal leading-tight whitespace-nowrap"
+                    className="text-xl sm:text-2xl font-semibold text-charcoal leading-tight whitespace-nowrap"
                     style={{fontFamily: 'var(--font-display)'}}
                   >
                     {monthLabel}
@@ -260,31 +260,31 @@ export default function App() {
                 type="button"
                 onClick={handleNextMonth}
                 aria-label="חודש הבא"
-                className="min-h-[40px] min-w-[40px] sm:min-h-[46px] sm:min-w-[46px] flex items-center justify-center rounded-full border border-line bg-[#FAF6EE] hover:bg-[#FFFDF9] hover:border-[#CFB483] text-charcoal active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                className="min-h-[42px] min-w-[42px] sm:min-h-[46px] sm:min-w-[46px] flex items-center justify-center rounded-full border border-line bg-[#FAF6EE] hover:bg-[#FFFDF9] hover:border-[#CFB483] text-charcoal active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
               >
                 <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Ornamental divider */}
-            <div className="my-2.5 sm:my-5 flex items-center justify-center gap-3" aria-hidden="true">
+            <div className="my-3 sm:my-5 flex items-center justify-center gap-3" aria-hidden="true">
               <div className="h-[1px] flex-1 max-w-[110px] bg-gradient-to-l from-[#DEC699] to-transparent" />
               <span className="h-1.5 w-1.5 rotate-45 bg-[#C6A468]" />
               <div className="h-[1px] flex-1 max-w-[110px] bg-gradient-to-r from-[#DEC699] to-transparent" />
             </div>
 
             {/* Hero Cumulative Number */}
-            <p className="text-[11px] sm:text-sm font-medium text-muted tracking-wide">
+            <p className="text-xs sm:text-sm font-medium text-muted tracking-wide">
               סה״כ הכנסות מצטברות החודש
             </p>
             <h1
               className="mt-1 sm:mt-1.5 flex items-baseline justify-center gap-1.5 leading-none tabular-nums"
               style={{fontFamily: 'var(--font-display)'}}
             >
-              <span className="text-4xl sm:text-7xl font-bold text-sage-deep tracking-tight">
+              <span className="text-5xl sm:text-7xl font-bold text-sage-deep tracking-tight">
                 {formattedTotalNumber}
               </span>
-              <span className="text-xl sm:text-3xl font-semibold text-gold">
+              <span className="text-2xl sm:text-3xl font-semibold text-gold">
                 ₪
               </span>
             </h1>

@@ -23,6 +23,12 @@
 }
 
 @layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
   html {
     font-family: var(--font-sans);
     background-color: var(--color-cream);
@@ -33,7 +39,6 @@
 
   body {
     margin: 0;
-    min-height: 100dvh;
     background-color: #F5F0E6;
     background-image:
       radial-gradient(ellipse 90% 55% at 50% -8%, rgba(255, 253, 248, 0.95) 0%, rgba(245, 240, 230, 0.4) 55%, rgba(235, 226, 209, 0.5) 100%),
@@ -43,6 +48,29 @@
     -webkit-user-select: none;
     user-select: none;
     cursor: default;
+  }
+
+  @media (max-width: 639px) {
+    html,
+    body,
+    #root {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+      touch-action: manipulation;
+    }
+  }
+
+  @media (min-width: 640px) {
+    body {
+      min-height: 100dvh;
+    }
   }
 
   button,
